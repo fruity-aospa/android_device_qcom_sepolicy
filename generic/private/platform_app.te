@@ -36,8 +36,8 @@ allow platform_app vendor_cne_service:service_manager find;
 
 # Allow vendor_dpmservice to be found
 allow platform_app vendor_dpmservice:service_manager find;
-allow platform_app { vendor_dpmd_socket vendor_dpmtcm_socket }:sock_file w_file_perms;
-allow platform_app vendor_dpmd:unix_stream_socket connectto;
+allow platform_app_all { vendor_dpmd_socket vendor_dpmtcm_socket }:sock_file w_file_perms;
+allow platform_app_all vendor_dpmd:unix_stream_socket connectto;
 userdebug_or_eng(`
   r_dir_file(platform_app, vendor_seemp_data_file)
   allow platform_app vendor_seemp_data_file: file w_file_perms;
